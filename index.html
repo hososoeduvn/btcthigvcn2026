@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bốc thăm ngày dạy - Hội thi GVCN Giỏi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
+  <style>
+    :root{--navy:#1B3A5C;--blue:#2668A0;--blue2:#1E5A8E;--gold:#B89B5E;--gold-l:#D4BC82;--gold-p:#F0E8D4;--red:#A02334;--green:#2D7A4F;--white:#FFF;--bg:#EDF2F7;--bg-card:#EAF2F9;--bg-input:#F6F9FC;--text:#2D3748;--text-m:#4A5568;--text-l:#8896A6;--bdr:#B8CCE0;--bdr-c:#C8DAE8;--fs:'Noto Serif',serif;--fn:'Noto Sans',sans-serif}
+    *{box-sizing:border-box;margin:0;padding:0}body{font-family:var(--fn);background:var(--bg);color:var(--text);min-height:100vh}
+
+    /* BANNER */
+    .banner{position:relative;background:linear-gradient(160deg,#1E4D7B,#2668A0 40%,#1B5A8C 70%,#174A74);color:var(--white);text-align:center;overflow:hidden}
+    .banner::before{content:'';position:absolute;top:0;left:0;right:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.08),transparent);z-index:1;pointer-events:none}
+    .banner::after{content:'';position:absolute;bottom:0;left:0;right:0;height:40%;background:linear-gradient(0deg,rgba(0,0,0,.15),transparent);z-index:1;pointer-events:none}
+    .b-top{background:linear-gradient(90deg,rgba(255,255,255,.15),rgba(255,255,255,.25),rgba(255,255,255,.15));height:3px;position:relative;z-index:3}
+    .b-drum{position:absolute;left:-40px;top:50%;transform:translateY(-50%);width:220px;height:220px;opacity:.07;pointer-events:none;z-index:2}
+    .b-drum circle,.b-drum line{stroke:rgba(255,255,255,.9)!important}.b-drum g[fill]{fill:rgba(255,255,255,.7)!important}
+    .b-cnt{position:relative;z-index:3;padding:26px 20px 22px}
+    .b-org{font-family:var(--fs);font-size:clamp(13px,2.6vw,17px);font-weight:700;color:var(--gold-l);text-transform:uppercase;letter-spacing:2px;margin-bottom:5px;text-shadow:0 1px 3px rgba(0,0,0,.2)}
+    .b-line{width:45px;height:2px;background:var(--gold);margin:8px auto;box-shadow:0 0 6px rgba(184,155,94,.3)}
+    .b-title{font-family:var(--fs);font-size:clamp(18px,4vw,28px);font-weight:700;text-transform:uppercase;line-height:1.35;letter-spacing:1px;margin-bottom:6px;text-shadow:0 2px 5px rgba(0,0,0,.2)}
+    .b-year{font-family:var(--fs);font-size:clamp(13px,2.3vw,16px);font-weight:700;color:var(--gold-l);letter-spacing:1.5px}
+    .g-strip{height:3px;background:linear-gradient(90deg,#174A74,var(--gold),var(--gold-l),var(--gold),#174A74);box-shadow:0 3px 10px rgba(0,0,0,.06)}
+
+    /* ROLE TABS */
+    .role-tabs{display:flex;justify-content:center;gap:0;background:var(--white);border-bottom:1px solid var(--bdr-c);padding:0}
+    .role-tab{flex:1;max-width:220px;padding:12px;text-align:center;font-size:13px;font-weight:700;color:var(--text-l);cursor:pointer;border-bottom:3px solid transparent;transition:all .2s}
+    .role-tab:hover{color:var(--navy)}
+    .role-tab.active{color:var(--blue);border-bottom-color:var(--blue)}
+
+    /* SHARED */
+    .container{max-width:500px;margin:0 auto;padding:20px 16px 40px}
+    .container.wide{max-width:920px}
+    .section{display:none}.section.active{display:block}
+    .card{background:linear-gradient(160deg,var(--bg-card),#F0F6FB,#E6EFF8);border-radius:10px;box-shadow:0 4px 20px rgba(30,77,123,.1);padding:26px 22px;border:1px solid var(--bdr-c);animation:fadeUp .4s ease-out}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    .card-title{font-family:var(--fs);font-size:17px;font-weight:700;color:var(--navy);text-align:center;margin-bottom:20px}
+
+    /* FORM */
+    .fg{margin-bottom:13px}.fl{display:block;font-size:12px;font-weight:600;color:var(--text-m);margin-bottom:4px}.fl .rq{color:var(--red)}
+    .fi{width:100%;padding:10px 12px;font-size:14px;font-family:var(--fn);border:1.5px solid var(--bdr);border-radius:5px;outline:none;background:var(--bg-input);transition:border-color .2s}
+    .fi:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(38,104,160,.1);background:var(--white)}
+    .fi::placeholder{color:#9AB0C6}.fi:disabled{background:#E4ECF4;color:#7A8FA3}
+    .fr{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:400px){.fr{grid-template-columns:1fr}}
+
+    /* BUTTONS */
+    .btn{display:flex;align-items:center;justify-content:center;width:100%;padding:11px 18px;font-size:14px;font-weight:700;font-family:var(--fn);border:none;border-radius:5px;cursor:pointer;transition:all .2s;letter-spacing:.3px}
+    .btn-b{background:linear-gradient(160deg,var(--blue),var(--blue2));color:var(--white);box-shadow:0 2px 8px rgba(38,104,160,.2)}
+    .btn-b:hover:not(:disabled){box-shadow:0 4px 16px rgba(38,104,160,.3)}
+    .btn-g{background:var(--gold);color:var(--white)}.btn-g:hover:not(:disabled){background:#A68A4E}
+    .btn:disabled{opacity:.4;cursor:not-allowed}
+
+    /* STEPS */
+    .steps{display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+    .si{display:flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--text-l);opacity:.45;transition:all .3s}
+    .si.active{opacity:1;color:var(--navy)}.si.done{opacity:1;color:var(--green)}
+    .sn{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;background:#E2E0DB;color:#A0A0A0;transition:all .3s}
+    .si.active .sn{background:var(--blue);color:var(--white)}.si.done .sn{background:var(--green);color:var(--white)}
+    .sc{width:24px;height:1px;background:#D5D0C7;margin:0 6px}.sc.done{background:var(--green)}
+
+    /* OTP */
+    .otp-n{text-align:center;padding:12px;background:#F0F5FA;border-radius:6px;margin-bottom:16px;border:1px solid #C0D4E6;font-size:13px;color:var(--text-m);line-height:1.5}
+    .otp-n b{color:var(--navy)}
+    .otp-w{display:flex;gap:7px;justify-content:center;margin-bottom:14px}
+    .od{width:42px;height:50px;text-align:center;font-size:20px;font-weight:700;font-family:var(--fn);border:1.5px solid var(--bdr);border-radius:5px;outline:none;background:var(--bg-input)}
+    .od:focus{border-color:var(--blue);background:var(--white)}
+    .rl{text-align:center;margin-top:12px;font-size:12px;color:var(--text-l)}.rl a{color:var(--navy);font-weight:600;cursor:pointer;text-decoration:underline}.rl a.dis{color:#B0B0B0;cursor:not-allowed;text-decoration:none}
+
+    /* DRAW */
+    .wc{text-align:center;padding:16px 12px;background:#F0F5FA;border-radius:6px;margin-bottom:20px;border:1px solid #C0D4E6}
+    .wc .wl{font-size:12px;color:var(--text-l)}.wc .wn{font-family:var(--fs);font-size:clamp(17px,3.5vw,22px);font-weight:700;color:var(--navy)}
+    .wc .wu{font-size:13px;color:var(--red);font-weight:600;margin-top:2px}.wc .ws{font-size:12px;color:var(--text-l);margin-top:2px}
+    .bd{display:flex;align-items:center;justify-content:center;width:100%;padding:14px 18px;font-size:clamp(13px,2.5vw,15px);font-weight:700;font-family:var(--fn);color:var(--white);background:var(--red);border:none;border-radius:5px;cursor:pointer;text-transform:uppercase;letter-spacing:.8px;transition:all .25s;box-shadow:0 2px 10px rgba(160,35,52,.2)}
+    .bd:hover:not(:disabled){background:#8A1D2D}.bd:disabled{background:#A0A0A0;cursor:not-allowed;box-shadow:none}
+    #resultCard{display:none;text-align:center;padding:22px 16px;background:var(--white);border:2px solid var(--gold);border-radius:6px;margin-top:16px;animation:popIn .35s ease-out}
+    @keyframes popIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+    .rc{font-family:var(--fs);font-size:clamp(17px,3.5vw,22px);font-weight:700;color:var(--red);margin-bottom:5px}
+    .rlb{font-size:12px;color:var(--text-l);margin-bottom:8px;text-transform:uppercase}
+    .rv{font-family:var(--fs);font-size:clamp(18px,4vw,28px);font-weight:700;color:var(--navy);padding:10px 16px;background:var(--gold-p);border-radius:5px;display:inline-block;min-width:140px}
+
+    /* SPINNER */
+    #spin{display:none;position:fixed;inset:0;background:rgba(18,43,69,.82);z-index:9999;justify-content:center;align-items:center;flex-direction:column;gap:16px;backdrop-filter:blur(2px)}
+    #spin.on{display:flex}.sp-r{width:60px;height:60px;border:3px solid rgba(255,255,255,.1);border-top-color:var(--gold);border-radius:50%;animation:sp .8s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+    .sp-t{color:var(--white);font-size:13px;font-weight:600;animation:pu 1s ease-in-out infinite}@keyframes pu{0%,100%{opacity:1}50%{opacity:.4}}
+
+    /* ADMIN */
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:20px}
+    .st-c{background:var(--white);padding:14px;border-radius:8px;text-align:center;border:1px solid var(--bdr-c)}
+    .st-c .n{font-size:26px;font-weight:800;line-height:1.2}.st-c .l{font-size:11px;color:var(--text-l);margin-top:3px;font-weight:600}
+    .st-c.t .n{color:var(--navy)}.st-c.d .n{color:var(--green)}.st-c.p .n{color:var(--red)}.st-c.pl .n{color:var(--gold)}
+
+    .dot-info{background:var(--white);border-radius:8px;padding:14px;margin-bottom:16px;border:1px solid var(--bdr-c);font-size:13px}
+    .dot-info h3{font-size:14px;color:var(--navy);margin-bottom:8px}
+    .dot-row{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #F0F0F0}
+    .dot-row:last-child{border:none}
+
+    .tb{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}
+    .tb input{flex:1;min-width:180px;padding:8px 10px;border:1.5px solid var(--bdr);border-radius:5px;font-size:13px;outline:none;font-family:var(--fn)}
+    .tb input:focus{border-color:var(--blue)}
+    .tb select{padding:8px 10px;border:1.5px solid var(--bdr);border-radius:5px;font-size:13px;font-family:var(--fn);cursor:pointer;background:var(--white)}
+    .tb-btn{padding:8px 14px;border:none;border-radius:5px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;font-family:var(--fn);color:var(--white)}
+    .tb-exp{background:var(--green)}.tb-exp:hover{background:#246B42}
+    .tb-ref{background:var(--blue)}.tb-ref:hover{background:var(--blue2)}
+
+    .tw{overflow-x:auto;background:var(--white);border-radius:8px;border:1px solid var(--bdr-c)}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th{background:var(--navy);color:var(--white);padding:9px 10px;text-align:left;font-weight:600;white-space:nowrap;position:sticky;top:0}
+    td{padding:8px 10px;border-bottom:1px solid #E8EDF2}tr:hover td{background:#F0F5FA}
+    .badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700}
+    .bg-d{background:#D4EDDA;color:#155724}.bg-p{background:#FFF3CD;color:#856404}
+    .em{text-align:center;padding:30px;color:var(--text-l);font-size:13px}
+
+    /* GUIDE */
+    .guide-wrap{background:var(--white);border-radius:10px;padding:32px 28px;border:1px solid var(--bdr-c);box-shadow:0 2px 16px rgba(0,0,0,.06);max-width:800px;margin:0 auto}
+    .guide-title{font-family:var(--fs);font-size:22px;font-weight:700;color:var(--navy);text-align:center;margin-bottom:4px}
+    .guide-sub{text-align:center;font-size:13px;color:var(--text-l);margin-bottom:28px}
+    .guide-section{display:flex;gap:16px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid #EEE}
+    .guide-section:last-of-type{border-bottom:none}
+    .guide-num{width:36px;height:36px;min-width:36px;border-radius:50%;background:var(--blue);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;margin-top:2px}
+    .guide-content{flex:1}
+    .guide-content h3{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px}
+    .guide-content p{font-size:13px;line-height:1.7;color:var(--text-m);margin-bottom:10px}
+    .guide-table{overflow-x:auto;margin:10px 0}
+    .guide-table table{width:100%;border-collapse:collapse;font-size:12px}
+    .guide-table th{background:#E8EFF7;padding:8px 10px;text-align:left;font-weight:700;color:var(--navy);border:1px solid #D0D8E4}
+    .guide-table td{padding:7px 10px;border:1px solid #E0E4EA;color:var(--text-m)}
+    .guide-tip{background:#FFF8E6;border-left:3px solid var(--gold);padding:10px 14px;margin:10px 0;font-size:12px;color:#7A6520;border-radius:0 5px 5px 0}
+    .guide-list{margin:8px 0 0 20px;font-size:13px;line-height:1.8;color:var(--text-m)}
+    .guide-steps-visual{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0}
+    .gsv-item{background:#F0F5FA;border:1px solid var(--bdr-c);border-radius:8px;padding:12px;flex:1;min-width:160px}
+    .gsv-num{width:28px;height:28px;border-radius:50%;background:var(--navy);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;margin-bottom:6px}
+    .gsv-text{font-size:12px;line-height:1.5;color:var(--text-m)}
+    .gsv-arrow{font-size:18px;color:var(--text-l);font-weight:700}
+    @media(max-width:600px){.guide-section{flex-direction:column;gap:10px}.guide-wrap{padding:20px 16px}.gsv-arrow{display:none}}
+
+    .footer{text-align:center;padding:16px;font-size:11px;color:#B0A998}
+    @media(max-width:480px){.card{padding:20px 14px}.b-cnt{padding:20px 14px 18px}.od{width:36px;height:44px;font-size:17px}.b-drum{width:160px;height:160px;left:-25px}table{font-size:11px}th,td{padding:6px 7px}}
+  </style>
+</head>
+<body>
+
+<header class="banner">
+  <div class="b-top"></div>
+  <svg class="b-drum" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="150" cy="150" r="145" fill="none" stroke="#1B3A5C" stroke-width="1.5"/><circle cx="150" cy="150" r="125" fill="none" stroke="#1B3A5C" stroke-width="1"/><circle cx="150" cy="150" r="105" fill="none" stroke="#1B3A5C" stroke-width=".8"/><circle cx="150" cy="150" r="85" fill="none" stroke="#1B3A5C" stroke-width=".6"/><circle cx="150" cy="150" r="65" fill="none" stroke="#1B3A5C" stroke-width=".5"/><circle cx="150" cy="150" r="45" fill="none" stroke="#1B3A5C" stroke-width=".5"/><circle cx="150" cy="150" r="20" fill="none" stroke="#1B3A5C" stroke-width="1"/>
+    <g stroke="#1B3A5C" stroke-width=".8"><line x1="150" y1="130" x2="150" y2="105"/><line x1="150" y1="170" x2="150" y2="195"/><line x1="130" y1="150" x2="105" y2="150"/><line x1="170" y1="150" x2="195" y2="150"/><line x1="136" y1="136" x2="118" y2="118"/><line x1="164" y1="136" x2="182" y2="118"/><line x1="136" y1="164" x2="118" y2="182"/><line x1="164" y1="164" x2="182" y2="182"/></g>
+    <g fill="#1B3A5C" opacity=".6"><circle cx="150" cy="30" r="3"/><circle cx="150" cy="270" r="3"/><circle cx="30" cy="150" r="3"/><circle cx="270" cy="150" r="3"/><circle cx="65" cy="65" r="2.5"/><circle cx="235" cy="65" r="2.5"/><circle cx="65" cy="235" r="2.5"/><circle cx="235" cy="235" r="2.5"/></g>
+  </svg>
+  <div class="b-cnt">
+    <div class="b-org">SỞ GD&amp;ĐT NGHỆ AN</div>
+    <div class="b-line"></div>
+    <div class="b-title">HỘI THI GVCN LỚP GIỎI TỈNH<br>CẤP TIỂU HỌC</div>
+    <div class="b-year">Năm học 2025 – 2026</div>
+  </div>
+</header>
+<div class="g-strip"></div>
+
+<!-- ROLE TABS -->
+<div class="role-tabs">
+  <div class="role-tab active" onclick="switchRole('gv')">Giáo viên bốc thăm</div>
+  <div class="role-tab" onclick="switchRole('btc')">Ban Tổ Chức</div>
+</div>
+
+<!-- ==================== GV SECTION ==================== -->
+<div id="roleGV" class="section active">
+  <div class="container">
+    <div class="steps">
+      <div class="si active" id="s1"><span class="sn">1</span><span>Đăng nhập</span></div><div class="sc" id="c1"></div>
+      <div class="si" id="s2"><span class="sn">2</span><span>Xác thực</span></div><div class="sc" id="c2"></div>
+      <div class="si" id="s3"><span class="sn">3</span><span>Bốc thăm</span></div>
+    </div>
+
+    <!-- STEP 1 -->
+    <div class="section active" id="secLogin">
+      <div class="card">
+        <div class="card-title">Thông tin giáo viên</div>
+        <div class="fg"><label class="fl">Họ và tên <span class="rq">*</span></label><input type="text" class="fi" id="inpHoTen" placeholder="Nguyễn Văn A"></div>
+        <div class="fr">
+          <div class="fg"><label class="fl">Ngày sinh <span class="rq">*</span></label><input type="date" class="fi" id="inpNgaySinh"></div>
+          <div class="fg"><label class="fl">Số báo danh <span class="rq">*</span></label><input type="text" class="fi" id="inpSBD" placeholder="VD: 001"></div>
+        </div>
+        <div class="fg"><label class="fl">Trường</label><input type="text" class="fi" id="inpTruong" disabled placeholder="Tự động"></div>
+        <div class="fg"><label class="fl">Đợt thi</label><input type="text" class="fi" id="inpDot" disabled placeholder="Tự động"></div>
+        <div class="fg"><label class="fl">Gmail đã đăng ký</label><input type="text" class="fi" id="inpEmail" disabled placeholder="Tự động"></div>
+        <button class="btn btn-b" id="btnLogin" onclick="handleLogin()" style="margin-top:6px">Đăng nhập</button>
+      </div>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="section" id="secOTP">
+      <div class="card">
+        <div class="card-title">Xác thực OTP</div>
+        <div class="otp-n">Mã xác thực 6 số đã gửi về<br><b id="txtMask">***@gmail.com</b></div>
+        <div class="otp-w"><input type="text" class="od" maxlength="1" inputmode="numeric"><input type="text" class="od" maxlength="1" inputmode="numeric"><input type="text" class="od" maxlength="1" inputmode="numeric"><input type="text" class="od" maxlength="1" inputmode="numeric"><input type="text" class="od" maxlength="1" inputmode="numeric"><input type="text" class="od" maxlength="1" inputmode="numeric"></div>
+        <button class="btn btn-g" id="btnOTP" onclick="handleOTP()">Xác nhận mã OTP</button>
+        <div class="rl">Không nhận được? <a id="btnRs" class="dis" onclick="handleResend()">Gửi lại (<span id="cd">60</span>s)</a></div>
+        <div style="text-align:center;margin-top:10px;font-size:12px"><a href="#" onclick="gmailSai()" style="color:var(--red);font-weight:600">Gmail không đúng? Báo BTC</a></div>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div class="section" id="secDraw">
+      <div class="card">
+        <div class="wc">
+          <div class="wl">Xin chào giáo viên</div>
+          <div class="wn" id="tGV"></div>
+          <div class="wu" id="tDV"></div>
+          <div class="ws" id="tInfo"></div>
+        </div>
+        <button class="bd" id="btnDraw" onclick="handleDraw()">Bấm để bốc thăm ngày dạy</button>
+        <div id="resultCard"><div class="rc">Chúc mừng!</div><div class="rlb">Ngày dạy của bạn là</div><div class="rv" id="tKQ"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== BTC SECTION ==================== -->
+<div id="roleBTC" class="section">
+  <div class="container wide">
+    <!-- BTC Login -->
+    <div id="btcLogin" class="section active">
+      <div class="card" style="max-width:380px;margin:30px auto">
+        <div class="card-title">Đăng nhập quản trị</div>
+        <div class="fg"><label class="fl">Mật khẩu BTC</label><input type="password" class="fi" id="inpPW" placeholder="Nhập mật khẩu"></div>
+        <button class="btn btn-b" onclick="adminLogin()">Đăng nhập</button>
+      </div>
+    </div>
+
+    <!-- BTC Dashboard -->
+    <div id="btcDash" class="section">
+      <!-- Toolbar trên -->
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-bottom:14px;flex-wrap:wrap">
+        <button class="tb-btn" style="background:var(--navy)" onclick="showGuide()">Hướng dẫn sử dụng</button>
+        <button class="tb-btn" style="background:#6B7280" onclick="showChangePW()">Đổi mật khẩu</button>
+      </div>
+
+      <div class="stats">
+        <div class="st-c t"><div class="n" id="aTotal">0</div><div class="l">Tổng GV</div></div>
+        <div class="st-c d"><div class="n" id="aDone">0</div><div class="l">Đã bốc thăm</div></div>
+        <div class="st-c p"><div class="n" id="aPend">0</div><div class="l">Chưa bốc</div></div>
+      </div>
+
+      <div id="dotInfo" class="dot-info" style="display:none"></div>
+
+      <div class="tb">
+        <input type="text" id="aSearch" placeholder="Tìm tên, SBD, trường..." oninput="filterTbl()">
+        <select id="aFilter" onchange="filterTbl()"><option value="all">Tất cả</option><option value="done">Đã bốc</option><option value="pending">Chưa bốc</option></select>
+        <select id="aDotFilter" onchange="filterTbl()"><option value="all">Tất cả đợt</option></select>
+        <button class="tb-btn tb-ref" onclick="loadDash()">Làm mới</button>
+        <button class="tb-btn tb-exp" onclick="exportCSV()">Xuất Excel</button>
+      </div>
+
+      <div class="tw"><table><thead><tr><th>STT</th><th>SBD</th><th>Họ và tên</th><th>Trường</th><th>Đợt thi</th><th>Kết quả</th><th>TT</th></tr></thead><tbody id="tBody"></tbody></table></div>
+
+      <div style="text-align:center;margin-top:20px;font-size:11px;color:#999">Hỗ trợ kỹ thuật: Chung Trần – ĐT 0913 031 073</div>
+    </div>
+
+    <!-- GUIDE PAGE -->
+    <div id="btcGuide" class="section">
+      <div style="margin-bottom:12px"><button class="tb-btn" style="background:var(--blue)" onclick="hideGuide()">← Quay lại Dashboard</button></div>
+      <div class="guide-wrap">
+        <h2 class="guide-title">Hướng dẫn sử dụng hệ thống bốc thăm</h2>
+        <p class="guide-sub">Hội thi GVCN lớp Giỏi tỉnh – Cấp Tiểu học – Năm học 2025–2026</p>
+
+        <div class="guide-section">
+          <div class="guide-num">1</div>
+          <div class="guide-content">
+            <h3>Chuẩn bị dữ liệu Google Sheets</h3>
+            <p>Mở file Google Sheets đã liên kết với hệ thống. Trong sheet <b>Data_GV</b>, nhập danh sách giáo viên từ dòng 2 trở đi theo cấu trúc:</p>
+            <div class="guide-table">
+              <table>
+                <tr><th>Cột</th><th>Nội dung</th><th>Lưu ý</th></tr>
+                <tr><td>A</td><td>STT</td><td>Số thứ tự: 1, 2, 3...</td></tr>
+                <tr><td>B</td><td>SBD</td><td>Số báo danh (định dạng Plain Text để giữ số 0 đầu: 001, 002...)</td></tr>
+                <tr><td>C</td><td>Họ và tên</td><td>Họ tên đầy đủ, đúng dấu tiếng Việt</td></tr>
+                <tr><td>D</td><td>Ngày sinh</td><td>Định dạng dd/mm/yyyy (Plain Text)</td></tr>
+                <tr><td>E</td><td>Trường</td><td>Tên trường tiểu học</td></tr>
+                <tr><td>F</td><td>Đợt thi</td><td>VD: "Đợt 1 - Yên Thành" hoặc "Đợt 2 - TP Vinh"</td></tr>
+                <tr><td>G</td><td>Email</td><td>Email chính xác (@gmail.com, @nghean.edu.vn...)</td></tr>
+                <tr><td>H</td><td>Kết quả</td><td><b>Để trống</b> — hệ thống tự điền khi GV bốc thăm</td></tr>
+              </table>
+            </div>
+            <div class="guide-tip">
+              <b>Mẹo:</b> BTC có thể chuẩn bị sẵn danh sách trên Excel rồi paste vào Google Sheets. Nhớ format cột B và D thành Plain Text trước khi paste.
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <div class="guide-num">2</div>
+          <div class="guide-content">
+            <h3>Chuẩn bị lá thăm (Pool_NgayDay)</h3>
+            <p>Trong sheet <b>Pool_NgayDay</b>, nhập danh sách ngày/ca dạy theo 2 cột:</p>
+            <div class="guide-table">
+              <table>
+                <tr><th>Cột A: Đợt thi</th><th>Cột B: Ngày/ca dạy</th></tr>
+                <tr><td>Đợt 1 - Yên Thành</td><td>Ngày 15/9/2025 - Buổi sáng</td></tr>
+                <tr><td>Đợt 1 - Yên Thành</td><td>Ngày 15/9/2025 - Buổi chiều</td></tr>
+                <tr><td>Đợt 2 - TP Vinh</td><td>Ngày 20/9/2025 - Buổi sáng</td></tr>
+              </table>
+            </div>
+            <div class="guide-tip">
+              <b>Quan trọng:</b> Tên Đợt thi ở cột A phải khớp chính xác với cột F trong Data_GV. Mỗi dòng là 1 lá thăm — số lá thăm phải bằng hoặc nhiều hơn số GV trong đợt đó.
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <div class="guide-num">3</div>
+          <div class="guide-content">
+            <h3>Quy trình giáo viên bốc thăm</h3>
+            <p>Giáo viên truy cập trang web và thực hiện 3 bước:</p>
+            <div class="guide-steps-visual">
+              <div class="gsv-item"><div class="gsv-num">B1</div><div class="gsv-text"><b>Đăng nhập:</b> Nhập đúng Họ tên + Ngày sinh + SBD. Hệ thống đối chiếu cả 3 thông tin.</div></div>
+              <div class="gsv-arrow">→</div>
+              <div class="gsv-item"><div class="gsv-num">B2</div><div class="gsv-text"><b>Xác thực OTP:</b> Mã 6 số gửi về email đã đăng ký. Có hiệu lực 5 phút, tối đa 5 lần nhập sai.</div></div>
+              <div class="gsv-arrow">→</div>
+              <div class="gsv-item"><div class="gsv-num">B3</div><div class="gsv-text"><b>Bốc thăm:</b> Bấm nút → hệ thống random 1 lá thăm trong đợt thi tương ứng. Chỉ bốc 1 lần duy nhất.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <div class="guide-num">4</div>
+          <div class="guide-content">
+            <h3>Quản trị cho Ban Tổ Chức</h3>
+            <p>Sau khi đăng nhập BTC, bạn có thể:</p>
+            <ul class="guide-list">
+              <li><b>Theo dõi realtime:</b> Xem số GV đã bốc / chưa bốc, thống kê theo từng đợt</li>
+              <li><b>Tìm kiếm & lọc:</b> Tìm theo tên, SBD, trường; lọc theo trạng thái hoặc đợt thi</li>
+              <li><b>Xuất Excel:</b> Tải file .xlsx định dạng sẵn khổ A4 ngang, có tiêu đề, có chữ ký BTC</li>
+              <li><b>Đổi mật khẩu:</b> Bấm "Đổi mật khẩu" để thay đổi mật khẩu quản trị</li>
+              <li><b>Làm mới:</b> Bấm "Làm mới" để cập nhật dữ liệu mới nhất từ Google Sheets</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="guide-section">
+          <div class="guide-num">5</div>
+          <div class="guide-content">
+            <h3>Xử lý sự cố thường gặp</h3>
+            <div class="guide-table">
+              <table>
+                <tr><th style="width:40%">Sự cố</th><th>Cách xử lý</th></tr>
+                <tr><td>GV không nhận được OTP</td><td>Kiểm tra email trong Data_GV có đúng không; kiểm tra hòm thư Spam; bấm "Gửi lại mã"</td></tr>
+                <tr><td>Email đăng ký sai</td><td>BTC vào Data_GV sửa trực tiếp cột G. GV đăng nhập lại.</td></tr>
+                <tr><td>SBD bị mất số 0 đầu</td><td>Format cột B thành Plain Text. Nhập lại SBD dạng text "001"</td></tr>
+                <tr><td>Hết lá thăm</td><td>BTC thêm lá thăm vào Pool_NgayDay (đúng đợt thi)</td></tr>
+                <tr><td>2 GV bốc cùng lúc</td><td>Hệ thống dùng LockService — chỉ 1 người xử lý tại 1 thời điểm, không trùng</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div style="text-align:center;margin-top:28px;padding-top:16px;border-top:1px solid #ddd;font-size:12px;color:#999">
+          Hỗ trợ kỹ thuật: Chung Trần – ĐT 0913 031 073
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="spin"><div class="sp-r"></div><div class="sp-t">Đang bốc thăm...</div></div>
+<div class="footer">&copy;2026. Phòng GDTH – Sở GD&amp;ĐT Nghệ An</div>
+
+<script>
+// ===== CẤU HÌNH =====
+var GAS_URL="https://script.google.com/macros/s/AKfycbyC7MMXUwdqd18qrXFR_q9TB_McrEHpSvB9CyB6EnivHbxUDIK01LG59nkmwhVtq83-qg/exec";
+var S={sbd:"",hoTen:"",truong:"",dotThi:"",email:"",cd:60,cdT:null};
+var adminPW="",dsGV=[];
+
+function callAPI(p){var u=GAS_URL+"?"+Object.keys(p).map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(p[k])}).join("&");return fetch(u).then(function(r){return r.json();})}
+
+// ===== ROLE SWITCH =====
+function switchRole(r){
+  document.querySelectorAll('.role-tab').forEach(function(t,i){t.classList.toggle('active',i===(r==='gv'?0:1));});
+  document.getElementById('roleGV').classList.toggle('active',r==='gv');
+  document.getElementById('roleBTC').classList.toggle('active',r==='btc');
+}
+
+// ===== GV: STEPS =====
+function goStep(step){
+  ['secLogin','secOTP','secDraw'].forEach(function(id){document.getElementById(id).classList.remove('active');});
+  document.getElementById(['secLogin','secOTP','secDraw'][step-1]).classList.add('active');
+  for(var i=1;i<=3;i++){var e=document.getElementById('s'+i);e.classList.remove('active','done');if(i<step)e.classList.add('done');else if(i===step)e.classList.add('active');}
+  for(var j=1;j<=2;j++)document.getElementById('c'+j).classList.toggle('done',j<step);
+}
+
+// ===== OTP INPUTS =====
+(function(){var d=document.querySelectorAll('.od');d.forEach(function(inp,i){inp.addEventListener('input',function(){this.value=this.value.replace(/\D/g,'');if(this.value&&i<d.length-1)d[i+1].focus()});inp.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!this.value&&i>0)d[i-1].focus()});inp.addEventListener('paste',function(e){e.preventDefault();var p=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'');for(var k=0;k<Math.min(p.length,6);k++)d[k].value=p[k];d[Math.min(p.length,5)].focus()})})})();
+function getOTP(){var v='';document.querySelectorAll('.od').forEach(function(d){v+=d.value});return v}
+function clearOTP(){document.querySelectorAll('.od').forEach(function(d){d.value=''});document.querySelector('.od').focus()}
+function startCD(){S.cd=60;var b=document.getElementById('btnRs');b.classList.add('dis');b.innerHTML='Gửi lại (<span id="cd">60</span>s)';var c=document.getElementById('cd');if(S.cdT)clearInterval(S.cdT);S.cdT=setInterval(function(){S.cd--;c.textContent=S.cd;if(S.cd<=0){clearInterval(S.cdT);b.classList.remove('dis');b.innerHTML='Gửi lại mã'}},1000)}
+function maskE(e){if(!e)return'***@gmail.com';var p=e.split('@'),n=p[0];return(n.length<=3?n[0]:n.substring(0,3))+'***@'+p[1]}
+
+// ===== GV: LOGIN =====
+function handleLogin(){
+  var h=document.getElementById('inpHoTen').value.trim(),n=document.getElementById('inpNgaySinh').value,s=document.getElementById('inpSBD').value.trim();
+  if(!h||!n||!s){Swal.fire({icon:'warning',title:'Thiếu thông tin',text:'Nhập đầy đủ Họ tên, Ngày sinh, SBD.',confirmButtonColor:'#1B3A5C'});return}
+  var b=document.getElementById('btnLogin');b.disabled=true;b.textContent='Đang xác thực...';
+  callAPI({action:'dangnhap',hoTen:h,ngaySinh:n,sbd:s}).then(function(r){
+    b.disabled=false;b.textContent='Đăng nhập';
+    if(!r.success){Swal.fire({icon:'error',title:'Không thành công',text:r.message,confirmButtonColor:'#1B3A5C'});return}
+    S.sbd=s;S.hoTen=r.hoTen;S.truong=r.truong;S.dotThi=r.dotThi||"";S.email=r.email;
+    document.getElementById('inpTruong').value=r.truong;document.getElementById('inpDot').value=r.dotThi||"";document.getElementById('inpEmail').value=r.email;
+    if(r.daBocTham){
+      document.getElementById('tGV').textContent=r.hoTen;document.getElementById('tDV').textContent=r.truong;
+      document.getElementById('tInfo').textContent='SBD: '+s+(r.dotThi?' — '+r.dotThi:'');
+      document.getElementById('btnDraw').disabled=true;document.getElementById('btnDraw').textContent='Đã bốc thăm';showRes(r.ketQua);goStep(3);
+      Swal.fire({icon:'info',title:'Đã bốc thăm',html:'Kết quả: <b>'+r.ketQua+'</b>',confirmButtonColor:'#1B3A5C'});return}
+    document.getElementById('txtMask').textContent=maskE(r.email);goStep(2);startCD();document.querySelector('.od').focus();
+    Swal.fire({icon:'success',title:'Đã gửi mã OTP',text:'Kiểm tra Gmail.',timer:2500,showConfirmButton:false});
+  }).catch(function(){b.disabled=false;b.textContent='Đăng nhập';Swal.fire({icon:'error',title:'Lỗi kết nối',confirmButtonColor:'#1B3A5C'})});
+}
+
+// ===== GV: OTP =====
+function handleOTP(){
+  var otp=getOTP();if(otp.length!==6){Swal.fire({icon:'warning',title:'Chưa đủ',text:'Nhập đủ 6 chữ số.',confirmButtonColor:'#1B3A5C'});return}
+  var b=document.getElementById('btnOTP');b.disabled=true;b.textContent='Đang xác thực...';
+  callAPI({action:'xacthuc_otp',sbd:S.sbd,otp:otp}).then(function(r){
+    b.disabled=false;b.textContent='Xác nhận mã OTP';
+    if(!r.success){Swal.fire({icon:'error',title:'Thất bại',text:r.message,confirmButtonColor:'#1B3A5C'});clearOTP();return}
+    if(S.cdT)clearInterval(S.cdT);
+    document.getElementById('tGV').textContent=S.hoTen;document.getElementById('tDV').textContent=S.truong;
+    document.getElementById('tInfo').textContent='SBD: '+S.sbd+(S.dotThi?' — '+S.dotThi:'');goStep(3);
+  }).catch(function(){b.disabled=false;b.textContent='Xác nhận mã OTP';Swal.fire({icon:'error',title:'Lỗi kết nối',confirmButtonColor:'#1B3A5C'})});
+}
+
+function handleResend(){var b=document.getElementById('btnRs');if(b.classList.contains('dis'))return;b.classList.add('dis');b.innerHTML='Đang gửi...';
+  callAPI({action:'guilai_otp',sbd:S.sbd}).then(function(r){if(r.success){Swal.fire({icon:'success',title:'Đã gửi lại',timer:2000,showConfirmButton:false});startCD()}else{Swal.fire({icon:'error',text:r.message,confirmButtonColor:'#1B3A5C'});b.classList.remove('dis');b.innerHTML='Gửi lại mã'}}).catch(function(){b.classList.remove('dis');b.innerHTML='Gửi lại mã'})}
+
+function gmailSai(){
+  Swal.fire({
+    icon:'warning',
+    title:'Gmail không chính xác?',
+    html:'<p style="font-size:14px;line-height:1.6">Gmail hệ thống đang gửi OTP đến: <b>'+document.getElementById('txtMask').textContent+'</b></p>'
+      +'<p style="font-size:13px;color:#666;margin-top:8px">Nếu Gmail này không đúng, vui lòng liên hệ <b>Ban Tổ Chức</b> để được cập nhật Gmail mới trong hệ thống.</p>'
+      +'<p style="font-size:13px;color:#A02334;margin-top:8px">Sau khi BTC sửa Gmail, bạn quay lại đăng nhập lại từ đầu.</p>',
+    confirmButtonText:'Đã hiểu',
+    confirmButtonColor:'#1B3A5C',
+    showCancelButton:true,
+    cancelButtonText:'Quay lại đăng nhập',
+    cancelButtonColor:'#888'
+  }).then(function(r){
+    if(r.dismiss === Swal.DismissReason.cancel){ goStep(1); }
+  });
+}
+
+// ===== GV: DRAW =====
+function handleDraw(){Swal.fire({title:'Xác nhận',text:'Bạn chỉ bốc thăm MỘT LẦN. Sẵn sàng?',icon:'question',showCancelButton:true,confirmButtonText:'Bốc thăm ngay',cancelButtonText:'Chờ chút',confirmButtonColor:'#A02334',cancelButtonColor:'#888'}).then(function(r){if(r.isConfirmed)doDraw()})}
+function doDraw(){document.getElementById('btnDraw').disabled=true;document.getElementById('spin').classList.add('on');
+  callAPI({action:'boctham',sbd:S.sbd}).then(function(r){setTimeout(function(){document.getElementById('spin').classList.remove('on');
+    if(!r.success){Swal.fire({icon:'error',title:'Lỗi',text:r.message,confirmButtonColor:'#1B3A5C'});if(r.message.indexOf('Đã bốc')>-1||r.message.indexOf('Hết lá')>-1)document.getElementById('btnDraw').textContent='Đã bốc thăm';else document.getElementById('btnDraw').disabled=false;return}
+    showRes(r.ketQua);document.getElementById('btnDraw').textContent='Đã bốc thăm';
+    Swal.fire({icon:'success',title:'Chúc mừng!',html:'<div style="font-size:14px;margin-bottom:6px">Ngày dạy:</div><div style="font-size:22px;font-weight:700;color:#1B3A5C;font-family:Noto Serif,serif">'+r.ketQua+'</div>',confirmButtonColor:'#A02334',confirmButtonText:'Đã hiểu'});
+  },1500)}).catch(function(){document.getElementById('spin').classList.remove('on');document.getElementById('btnDraw').disabled=false;Swal.fire({icon:'error',title:'Lỗi kết nối',confirmButtonColor:'#1B3A5C'})})}
+function showRes(v){document.getElementById('tKQ').textContent=v;document.getElementById('resultCard').style.display='block'}
+
+// ===== BTC =====
+document.getElementById('inpPW').addEventListener('keydown',function(e){if(e.key==='Enter')adminLogin()});
+function adminLogin(){var pw=document.getElementById('inpPW').value.trim();if(!pw){Swal.fire({icon:'warning',title:'Nhập mật khẩu'});return}adminPW=pw;loadDash()}
+function loadDash(){
+  Swal.fire({title:'Đang tải...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()}});
+  callAPI({action:'admin_dashboard',password:adminPW}).then(function(d){
+    Swal.close();if(!d.success){Swal.fire({icon:'error',text:d.message,confirmButtonColor:'#1B3A5C'});return}
+    document.getElementById('btcLogin').classList.remove('active');document.getElementById('btcDash').classList.add('active');
+    document.getElementById('aTotal').textContent=d.tongSo;document.getElementById('aDone').textContent=d.daBoc;document.getElementById('aPend').textContent=d.chuaBoc;
+    dsGV=d.danhSach;
+
+    // Thống kê đợt
+    var dotH='<h3>Thống kê theo đợt</h3>';var dots=d.thongKeDot||{};var pool=d.poolCon||{};var hasDot=false;
+    var dotSel=document.getElementById('aDotFilter');dotSel.innerHTML='<option value="all">Tất cả đợt</option>';
+    for(var dt in dots){hasDot=true;dotH+='<div class="dot-row"><span><b>'+dt+'</b></span><span style="color:'+('var(--green)')+'">Đã bốc: '+dots[dt].daBoc+'</span><span style="color:var(--red)">Chưa: '+dots[dt].chuaBoc+'</span><span style="color:var(--gold)">Lá thăm còn: '+(pool[dt]||0)+'</span></div>';
+      dotSel.innerHTML+='<option value="'+dt+'">'+dt+'</option>';}
+    var di=document.getElementById('dotInfo');if(hasDot){di.innerHTML=dotH;di.style.display='block'}else di.style.display='none';
+    renderTbl(dsGV);
+  }).catch(function(){Swal.close();Swal.fire({icon:'error',title:'Lỗi kết nối',confirmButtonColor:'#1B3A5C'})});
+}
+function renderTbl(list){
+  var tb=document.getElementById('tBody');if(!list.length){tb.innerHTML='<tr><td colspan="7" class="em">Không có dữ liệu</td></tr>';return}
+  var h='';for(var i=0;i<list.length;i++){var g=list[i],ok=g.ketQua!=='';
+    h+='<tr><td>'+(g.stt||i+1)+'</td><td>'+g.sbd+'</td><td><b>'+g.hoTen+'</b></td><td>'+g.truong+'</td><td>'+(g.dotThi||'')+'</td><td>'+(g.ketQua||'—')+'</td><td><span class="badge '+(ok?'bg-d':'bg-p')+'">'+(ok?'Đã bốc':'Chưa')+'</span></td></tr>'}
+  tb.innerHTML=h}
+function filterTbl(){
+  var q=document.getElementById('aSearch').value.toLowerCase(),st=document.getElementById('aFilter').value,dt=document.getElementById('aDotFilter').value;
+  var f=dsGV.filter(function(g){var mq=!q||g.hoTen.toLowerCase().indexOf(q)>-1||g.sbd.toLowerCase().indexOf(q)>-1||g.truong.toLowerCase().indexOf(q)>-1;
+    var ms=st==='all'||(st==='done'&&g.ketQua!=='')||(st==='pending'&&g.ketQua==='');
+    var md=dt==='all'||(g.dotThi||'')===dt;return mq&&ms&&md});renderTbl(f)}
+function exportCSV(){
+  var wb = XLSX.utils.book_new();
+  var now = new Date();
+
+  // ===== A4 ngang: 297mm, margin trái/phải 15mm mỗi bên → vùng in ~267mm ≈ 190 wch =====
+  // Chia cột: STT(5) SBD(7) HọTên(28) Trường(30) ĐợtThi(26) KếtQuả(32) TT(15) ≈ 143 → scale up
+  var colW = [{wch:5.5},{wch:8},{wch:30},{wch:32},{wch:28},{wch:34},{wch:16}];
+
+  // ===== BORDER CHUNG =====
+  var bd = {top:{style:"thin",color:{rgb:"000000"}},bottom:{style:"thin",color:{rgb:"000000"}},left:{style:"thin",color:{rgb:"000000"}},right:{style:"thin",color:{rgb:"000000"}}};
+  var bdNone = {};
+
+  // ===== STYLES =====
+  // Tiêu đề trên
+  var sOrg = {font:{name:"Times New Roman",sz:12,bold:true},alignment:{horizontal:"center",vertical:"center"}};
+  var sTitle = {font:{name:"Times New Roman",sz:14,bold:true},alignment:{horizontal:"center",vertical:"center"}};
+  var sSub = {font:{name:"Times New Roman",sz:11,italic:true},alignment:{horizontal:"center",vertical:"center"}};
+  // Header bảng
+  var sHdr = {font:{name:"Times New Roman",sz:11,bold:true},fill:{fgColor:{rgb:"D9E2F3"}},alignment:{horizontal:"center",vertical:"center",wrapText:true},border:bd};
+  // Cell thường
+  var sC = {font:{name:"Times New Roman",sz:11},alignment:{vertical:"center",wrapText:true},border:bd};
+  var sCc = {font:{name:"Times New Roman",sz:11},alignment:{horizontal:"center",vertical:"center"},border:bd};
+  var sCb = {font:{name:"Times New Roman",sz:11,bold:true},alignment:{vertical:"center"},border:bd};
+  // Trạng thái
+  var sDone = {font:{name:"Times New Roman",sz:10,bold:true},alignment:{horizontal:"center",vertical:"center"},border:bd};
+  var sPend = {font:{name:"Times New Roman",sz:10,italic:true},alignment:{horizontal:"center",vertical:"center"},border:bd};
+  // Thống kê
+  var sStatL = {font:{name:"Times New Roman",sz:11,bold:true},alignment:{horizontal:"right",vertical:"center"}};
+  var sStatV = {font:{name:"Times New Roman",sz:11,bold:true},alignment:{horizontal:"center",vertical:"center"},border:bd};
+  // Footer
+  var sDateR = {font:{name:"Times New Roman",sz:11,italic:true},alignment:{horizontal:"center",vertical:"center"}};
+  var sSignT = {font:{name:"Times New Roman",sz:12,bold:true},alignment:{horizontal:"center",vertical:"center"}};
+  var sSignI = {font:{name:"Times New Roman",sz:11,italic:true},alignment:{horizontal:"center",vertical:"center"}};
+
+  // ===== XÂY DỰNG DỮ LIỆU =====
+  var NC = 7; // số cột
+  var E = function(){ return new Array(NC).fill(""); };
+  var rows = [];
+
+  // R0: Cơ quan (merge A-G)
+  var r0 = E(); r0[0] = "SỞ GD&ĐT NGHỆ AN"; rows.push(r0);
+  // R1: Tiêu đề
+  var r1 = E(); r1[0] = "DANH SÁCH KẾT QUẢ BỐC THĂM NGÀY DẠY THỰC HÀNH"; rows.push(r1);
+  // R2: Phụ đề
+  var r2 = E(); r2[0] = "Hội thi Giáo viên chủ nhiệm lớp Giỏi tỉnh – Cấp Tiểu học – Năm học 2025–2026"; rows.push(r2);
+  // R3: trống
+  rows.push(E());
+  // R4: Header bảng
+  rows.push(["STT", "SBD", "Họ và tên", "Trường", "Đợt thi", "Kết quả ngày dạy", "Trạng thái"]);
+
+  // R5+: Data
+  var daBoc = 0, chuaBoc = 0;
+  for (var i = 0; i < dsGV.length; i++) {
+    var g = dsGV[i], ok = g.ketQua !== "";
+    if (ok) daBoc++; else chuaBoc++;
+    rows.push([g.stt||(i+1), g.sbd, g.hoTen, g.truong, g.dotThi||"", g.ketQua||"", ok?"Đã bốc thăm":"Chưa bốc thăm"]);
+  }
+  var dataEndRow = 5 + dsGV.length; // dòng sau data cuối (0-indexed)
+
+  // Trống
+  rows.push(E());
+  // Thống kê (3 dòng)
+  var st1=E(); st1[4]="Tổng số giáo viên:"; st1[5]=dsGV.length; rows.push(st1);
+  var st2=E(); st2[4]="Đã bốc thăm:"; st2[5]=daBoc; rows.push(st2);
+  var st3=E(); st3[4]="Chưa bốc thăm:"; st3[5]=chuaBoc; rows.push(st3);
+  // Trống
+  rows.push(E()); rows.push(E());
+  // Ngày tháng (merge E-G, canh phải)
+  var rDate=E(); rDate[4]="Nghệ An, ngày "+now.getDate()+" tháng "+(now.getMonth()+1)+" năm "+now.getFullYear(); rows.push(rDate);
+  // BAN TỔ CHỨC
+  var rBTC=E(); rBTC[4]="BAN TỔ CHỨC"; rows.push(rBTC);
+  // Ký tên
+  var rSign=E(); rSign[4]="(Ký, ghi rõ họ tên)"; rows.push(rSign);
+
+  // ===== TẠO SHEET =====
+  var ws = XLSX.utils.aoa_to_sheet(rows);
+
+  // ===== MERGES =====
+  ws["!merges"] = [
+    {s:{r:0,c:0}, e:{r:0,c:6}},
+    {s:{r:1,c:0}, e:{r:1,c:6}},
+    {s:{r:2,c:0}, e:{r:2,c:6}},
+    {s:{r:dataEndRow+6, c:4}, e:{r:dataEndRow+6, c:6}}, // Ngày
+    {s:{r:dataEndRow+7, c:4}, e:{r:dataEndRow+7, c:6}}, // BTC
+    {s:{r:dataEndRow+8, c:4}, e:{r:dataEndRow+8, c:6}}  // Ký
+  ];
+
+  // ===== CỘT & HÀNG =====
+  ws["!cols"] = colW;
+  ws["!rows"] = [];
+  ws["!rows"][0] = {hpt:24};
+  ws["!rows"][1] = {hpt:30};
+  ws["!rows"][2] = {hpt:22};
+  ws["!rows"][3] = {hpt:12};
+  ws["!rows"][4] = {hpt:32};
+  for (var dr=5; dr<dataEndRow; dr++) ws["!rows"][dr] = {hpt:22};
+
+  // ===== ÁP DỤNG STYLE =====
+  var range = XLSX.utils.decode_range(ws["!ref"]);
+  for (var R=range.s.r; R<=range.e.r; R++) {
+    for (var C=range.s.c; C<=range.e.c; C++) {
+      var a = XLSX.utils.encode_cell({r:R,c:C});
+      if (!ws[a]) ws[a] = {v:"", t:"s"};
+
+      if (R===0) ws[a].s = sOrg;
+      else if (R===1) ws[a].s = sTitle;
+      else if (R===2) ws[a].s = sSub;
+      else if (R===4) ws[a].s = sHdr;
+      else if (R>=5 && R<dataEndRow) {
+        if (C===0||C===1) ws[a].s = sCc;
+        else if (C===2) ws[a].s = sCb;
+        else if (C===6) ws[a].s = (ws[a].v==="Đã bốc thăm") ? sDone : sPend;
+        else ws[a].s = sC;
+      }
+      else if (R===dataEndRow+1||R===dataEndRow+2||R===dataEndRow+3) {
+        if (C===4) ws[a].s = sStatL;
+        else if (C===5) ws[a].s = sStatV;
+      }
+      else if (R===dataEndRow+6) ws[a].s = sDateR;
+      else if (R===dataEndRow+7) ws[a].s = sSignT;
+      else if (R===dataEndRow+8) ws[a].s = sSignI;
+    }
+  }
+
+  // ===== PAGE SETUP: A4 Ngang =====
+  ws["!pageSetup"] = {orientation:"landscape", paperSize:9, fitToWidth:1, fitToHeight:0, scale:100};
+  ws["!margins"] = {left:0.6, right:0.4, top:0.5, bottom:0.5, header:0.3, footer:0.3};
+  ws["!print"] = {gridLines:false};
+
+  XLSX.utils.book_append_sheet(wb, ws, "Kết quả bốc thăm");
+  XLSX.writeFile(wb, "KetQua_BocTham_GVCN_" + now.toISOString().slice(0,10) + ".xlsx");
+}
+
+// ===== BTC: GUIDE & CHANGE PW =====
+function showGuide(){document.getElementById('btcDash').classList.remove('active');document.getElementById('btcGuide').classList.add('active')}
+function hideGuide(){document.getElementById('btcGuide').classList.remove('active');document.getElementById('btcDash').classList.add('active')}
+
+function showChangePW(){
+  Swal.fire({
+    title:'Đổi mật khẩu BTC',
+    html:'<input id="swal-old" type="password" class="swal2-input" placeholder="Mật khẩu hiện tại" style="font-size:14px">'
+      +'<input id="swal-new" type="password" class="swal2-input" placeholder="Mật khẩu mới (≥6 ký tự)" style="font-size:14px">'
+      +'<input id="swal-cf" type="password" class="swal2-input" placeholder="Nhập lại mật khẩu mới" style="font-size:14px">',
+    confirmButtonText:'Đổi mật khẩu',
+    confirmButtonColor:'#1B3A5C',
+    showCancelButton:true,
+    cancelButtonText:'Hủy',
+    focusConfirm:false,
+    preConfirm:function(){
+      var o=document.getElementById('swal-old').value, n=document.getElementById('swal-new').value, c=document.getElementById('swal-cf').value;
+      if(!o||!n||!c){Swal.showValidationMessage('Vui lòng điền đầy đủ');return false}
+      if(n.length<6){Swal.showValidationMessage('Mật khẩu mới phải ≥ 6 ký tự');return false}
+      if(n!==c){Swal.showValidationMessage('Mật khẩu mới không khớp');return false}
+      return {old:o,newPW:n}
+    }
+  }).then(function(r){
+    if(!r.isConfirmed)return;
+    Swal.fire({title:'Đang xử lý...',allowOutsideClick:false,didOpen:function(){Swal.showLoading()}});
+    callAPI({action:'doi_matkhau',password:r.value.old,newPassword:r.value.newPW}).then(function(res){
+      Swal.close();
+      if(res.success){adminPW=r.value.newPW;Swal.fire({icon:'success',title:'Thành công',text:res.message,confirmButtonColor:'#1B3A5C'})}
+      else Swal.fire({icon:'error',title:'Thất bại',text:res.message,confirmButtonColor:'#1B3A5C'});
+    }).catch(function(){Swal.close();Swal.fire({icon:'error',title:'Lỗi kết nối',confirmButtonColor:'#1B3A5C'})});
+  });
+}
+
+document.querySelectorAll('#secLogin .fi').forEach(function(inp){inp.addEventListener('keydown',function(e){if(e.key==='Enter')handleLogin()})});
+</script>
+</body>
+</html>
